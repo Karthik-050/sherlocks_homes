@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHERLOCKS HOME</title>
+<meta name="description" content="A team driven by curiosity, technology, and the pursuit of the truth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080808;--bg2:#0e0e0e;--surface:#111111;--surface2:#161616;
+  --border:#1a1a1a;--border2:#222222;
+  --text:#f0f0f0;--text-secondary:#888888;--text-muted:#555555;
+  --gold:#c9a96e;--gold-dim:#a08050;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-display:'Space Grotesk','Inter',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:var(--bg)}
+
+/* ─── GRAIN OVERLAY ─── */
+.grain{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 290 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:180px;
+}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease}
+.navbar.scrolled{background:rgba(8,8,8,.88);backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid var(--border);padding:1rem 3rem}
+.nav-logo{font-family:var(--font-display);font-size:.85rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--text-secondary);text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-size:.75rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:opacity .3s}
+.nav-cta:hover{opacity:.7}
+
+/* Mobile nav */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-toggle span{display:block;width:24px;height:1.5px;background:var(--text);transition:all .3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(8,8,8,.97);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.active{display:flex}
+.mobile-menu a{font-family:var(--font-display);font-size:1.5rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-secondary);text-decoration:none;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+@media(max-width:768px){
+  .navbar{padding:1rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-toggle{display:flex}
+  .navbar.scrolled{padding:.8rem 1.5rem}
+}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:800px;height:800px;background:radial-gradient(circle,rgba(201,169,110,.04) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1400px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center}
+.hero-content{position:relative;z-index:2}
+.hero-label{font-size:.7rem;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:inline-block}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,5.5vw,4.8rem);font-weight:700;line-height:1.08;letter-spacing:-1px;margin-bottom:1.8rem;color:var(--text)}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line span{display:inline-block;transform:translateY(105%);animation:lineReveal .9s cubic-bezier(.22,1,.36,1) forwards}
+.hero-title .line:nth-child(2) span{animation-delay:.12s}
+.hero-title .line:nth-child(3) span{animation-delay:.24s}
+.hero-subtitle{font-size:1.05rem;font-weight:300;color:var(--text-secondary);max-width:440px;line-height:1.8;margin-bottom:2.5rem;transform:translateY(20px);opacity:0;animation:fadeUp .8s ease .5s forwards}
+.hero-buttons{display:flex;gap:1rem;transform:translateY(20px);opacity:0;animation:fadeUp .8s ease .65s forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-size:.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .35s ease;border-radius:2px}
+.btn-gold{background:var(--gold);color:var(--bg)}
+.btn-gold:hover{background:#d4b87a;transform:translateY(-1px);box-shadow:0 8px 30px rgba(201,169,110,.2)}
+.btn-ghost{background:transparent;color:var(--text-secondary);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--text-muted)}
+
+.hero-image-wrap{position:relative;z-index:2}
+.hero-image-container{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/2;max-height:620px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.04)}
+.hero-image-container img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease}
+.hero-image-container:hover img{transform:scale(1.04)}
+.hero-image-container::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,8,8,.6) 100%);pointer-events:none}
+.hero-image-tag{position:absolute;bottom:1.5rem;left:1.5rem;font-size:.65rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);z-index:2}
+
+.hero-scroll{position:absolute;bottom:2.5rem;left:3rem;display:flex;align-items:center;gap:.75rem;font-size:.65rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted)}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(180deg,var(--text-muted),transparent)}
+
+@media(max-width:1024px){
+  .hero{padding:7rem 2rem 3rem}
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-image-container{max-height:500px;aspect-ratio:16/9}
+  .hero-scroll{display:none}
+}
+@media(max-width:600px){
+  .hero{padding:6rem 1.5rem 2.5rem}
+  .hero-title{font-size:2.4rem}
+}
+
+/* ─── ABOUT ─── */
+.about{padding:8rem 3rem;position:relative}
+.about-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:4rem;align-items:start}
+.about-number{font-family:var(--font-display);font-size:clamp(5rem,10vw,9rem);font-weight:700;color:var(--surface2);line-height:1;letter-spacing:-3px;user-select:none;-webkit-text-stroke:1px var(--border)}
+.about-content{padding-top:1rem}
+.section-label{font-size:.7rem;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:block}
+.section-heading{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;line-height:1.2;letter-spacing:-.5px;margin-bottom:2rem}
+.about-text{font-size:1rem;font-weight:300;color:var(--text-secondary);line-height:1.9;max-width:560px;margin-bottom:2rem}
+.about-text strong{color:var(--text);font-weight:500}
+.about-divider{width:60px;height:1px;background:var(--gold);margin:2rem 0}
+
+@media(max-width:768px){
+  .about{padding:5rem 1.5rem}
+  .about-inner{grid-template-columns:1fr;gap:1rem}
+  .about-number{font-size:4rem}
+}
+
+/* ─── TEAM ─── */
+.team{padding:8rem 3rem;position:relative}
+.team-inner{max-width:1300px;margin:0 auto}
+.team-header{text-align:center;margin-bottom:5rem}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.team-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all .5s cubic-bezier(.22,1,.36,1);cursor:default}
+.team-card:hover{transform:translateY(-8px);border-color:var(--border2);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.team-card-img{position:relative;aspect-ratio:1/1;overflow:hidden}
+.team-card-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.85);transition:all .6s ease}
+.team-card:hover .team-card-img img{filter:grayscale(0) brightness(1);transform:scale(1.05)}
+.team-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,8,8,.8) 100%);pointer-events:none}
+.team-card-info{padding:1.5rem}
+.team-card-num{font-size:.65rem;font-weight:600;letter-spacing:3px;color:var(--gold);margin-bottom:.5rem;display:block}
+.team-card-name{font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:.5px;margin-bottom:.25rem}
+.team-card-role{font-size:.8rem;font-weight:300;color:var(--text-muted);letter-spacing:.5px;margin-bottom:.75rem}
+.team-card-desc{font-size:.82rem;color:var(--text-secondary);line-height:1.7;font-weight:300}
+.team-card-socials{display:flex;gap:.75rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.team-card-socials a{font-size:.7rem;color:var(--text-muted);text-decoration:none;transition:color .3s;font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.team-card-socials a:hover{color:var(--gold)}
+
+@media(max-width:1024px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.team{padding:5rem 1.5rem}.team-grid{grid-template-columns:1fr}}
+
+/* ─── WHAT WE DO ─── */
+.services{padding:8rem 3rem;background:var(--bg2);position:relative}
+.services-inner{max-width:1300px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem}
+.service-item{padding:2.5rem 2rem;border:1px solid var(--border);border-radius:4px;background:var(--surface);transition:all .4s ease;position:relative;overflow:hidden}
+.service-item::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.service-item:hover::before{opacity:1}
+.service-item:hover{border-color:var(--border2);transform:translateY(-3px)}
+.service-num{font-family:var(--font-display);font-size:.7rem;font-weight:600;letter-spacing:3px;color:var(--gold);margin-bottom:1.5rem;display:block}
+.service-title{font-family:var(--font-display);font-size:1.1rem;font-weight:600;letter-spacing:.5px;margin-bottom:.75rem}
+.service-desc{font-size:.85rem;color:var(--text-secondary);line-height:1.8;font-weight:300}
+
+@media(max-width:1024px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.services{padding:5rem 1.5rem}.services-grid{grid-template-columns:1fr}}
+
+/* ─── WORK ─── */
+.work{padding:8rem 3rem;position:relative}
+.work-inner{max-width:1300px;margin:0 auto}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.work-card{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;group:true}
+.work-card-bg{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border);transition:all .5s ease}
+.work-card:hover .work-card-bg{border-color:var(--border2)}
+.work-card-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;z-index:2}
+.work-card-num{font-family:var(--font-display);font-size:clamp(3rem,5vw,4rem);font-weight:700;color:rgba(255,255,255,.04);position:absolute;top:1.5rem;left:2rem;line-height:1}
+.work-card-tag{font-size:.65rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.work-card-title{font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin-bottom:.5rem;transform:translateY(10px);opacity:.9;transition:all .4s}
+.work-card:hover .work-card-title{transform:translateY(0);opacity:1}
+.work-card-desc{font-size:.82rem;color:var(--text-muted);line-height:1.7;max-height:0;overflow:hidden;transition:all .5s ease;font-weight:300}
+.work-card:hover .work-card-desc{max-height:100px;margin-top:.5rem}
+.work-card-line{position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .5s ease}
+.work-card:hover .work-card-line{width:100%}
+
+@media(max-width:768px){.work{padding:5rem 1.5rem}.work-grid{grid-template-columns:1fr}}
+
+/* ─── PHILOSOPHY ─── */
+.philosophy{padding:10rem 3rem;text-align:center;position:relative;overflow:hidden}
+.philosophy::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,169,110,.03) 0%,transparent 70%);pointer-events:none}
+.philosophy-inner{max-width:900px;margin:0 auto;position:relative;z-index:2}
+.philosophy-quote{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.5rem);font-weight:600;line-height:1.2;letter-spacing:-.5px;margin-bottom:2rem}
+.philosophy-quote::before{content:'"';display:block;font-size:4rem;color:var(--gold);line-height:1;margin-bottom:1rem;font-weight:300}
+.philosophy-attr{font-size:.75rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted)}
+
+@media(max-width:600px){.philosophy{padding:6rem 1.5rem}}
+
+/* ─── CONTACT ─── */
+.contact{padding:8rem 3rem;position:relative}
+.contact-inner{max-width:700px;margin:0 auto;text-align:center}
+.contact-heading{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:600;line-height:1.2;margin-bottom:1.5rem}
+.contact-text{font-size:1rem;color:var(--text-secondary);font-weight:300;line-height:1.8;margin-bottom:2.5rem}
+.contact-btn{display:inline-flex}
+.contact-socials{display:flex;justify-content:center;gap:2rem;margin-top:3rem}
+.contact-socials a{font-size:.75rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .3s}
+.contact-socials a:hover{color:var(--gold)}
+
+@media(max-width:600px){.contact{padding:5rem 1.5rem}}
+
+/* ─── FOOTER ─── */
+.footer{padding:3rem;border-top:1px solid var(--border)}
+.footer-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--font-display);font-size:.75rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--text-muted)}
+.footer-tagline{font-size:.75rem;color:var(--text-muted);font-weight:300;letter-spacing:1px}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.7rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{width:100%;text-align:center;margin-top:2rem;font-size:.7rem;color:var(--text-muted);opacity:.5}
+
+@media(max-width:600px){.footer{padding:2rem 1.5rem}.footer-inner{justify-content:center;text-align:center}}
+
+/* ─── ANIMATIONS ─── */
+@keyframes lineReveal{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0s !important;transition-duration:0s !important}
+  .reveal{opacity:1;transform:none}
+  .hero-title .line span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#team" onclick="closeMobile()">Team</a>
+  <a href="#work" onclick="closeMobile()">Work</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <a href="#home" class="nav-logo">Sherlocks Home</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-label">Sherlocks Home</div>
+      <h1 class="hero-title">
+        <span class="line"><span>WE SEE</span></span>
+        <span class="line"><span>WHAT OTHERS</span></span>
+        <span class="line"><span>MISS.</span></span>
+      </h1>
+      <p class="hero-subtitle">A team driven by curiosity, technology, and the pursuit of the truth.</p>
+      <div class="hero-buttons">
+        <a href="#team" class="btn btn-gold">Meet the Team</a>
+        <a href="#work" class="btn btn-ghost">Explore Our Work</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-image-container">
+        <img src="wee.jpeg" alt="Sherlocks Home team" loading="eager">
+        <div class="hero-image-tag">Est. 2024 &mdash; Team Portrait</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-number reveal">01</div>
+    <div class="about-content">
+      <span class="section-label reveal">About</span>
+      <h2 class="section-heading reveal">The Mind Behind<br>the Mystery</h2>
+      <div class="about-divider reveal"></div>
+      <p class="about-text reveal">
+        Four minds. Different perspectives. One purpose. <strong>Sherlocks Home</strong> brings together technology, investigation, creativity, and problem solving to turn complex challenges into meaningful solutions.
+      </p>
+      <p class="about-text reveal">
+        We don't just participate &mdash; we investigate. Whether it's a CTF challenge, a hackathon sprint, or a real-world problem, we approach everything with the same relentless curiosity and precision.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="team" id="team">
+  <div class="team-inner">
+    <div class="team-header">
+      <span class="section-label reveal">The Team</span>
+      <h2 class="section-heading reveal">Meet the Team</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-card-img">
+          <img src="wee.jpeg" alt="Member 01">
+        </div>
+        <div class="team-card-info">
+          <span class="team-card-num">Member 01</span>
+          <h3 class="team-card-name">Mathan Kumar</h3>
+          <div class="team-card-role">Core Member</div>
+          <p class="team-card-desc">The strategist who connects the dots others don't see.</p>
+          <div class="team-card-socials">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-card-img">
+          <img src="wee.jpeg" alt="Member 02">
+        </div>
+        <div class="team-card-info">
+          <span class="team-card-num">Member 02</span>
+          <h3 class="team-card-name">Bharath</h3>
+          <div class="team-card-role">Core Member</div>
+          <p class="team-card-desc">The builder who turns ideas into working reality.</p>
+          <div class="team-card-socials">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-card-img">
+          <img src="wee.jpeg" alt="Member 03">
+        </div>
+        <div class="team-card-info">
+          <span class="team-card-num">Member 03</span>
+          <h3 class="team-card-name">Karthikeyan</h3>
+          <div class="team-card-role">Core Member</div>
+          <p class="team-card-desc">The explorer who thrives in the unknown.</p>
+          <div class="team-card-socials">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-card-img">
+          <img src="wee.jpeg" alt="Member 04">
+        </div>
+        <div class="team-card-info">
+          <span class="team-card-num">Member 04</span>
+          <h3 class="team-card-name">Karthik Prakash</h3>
+          <div class="team-card-role">Core Member</div>
+          <p class="team-card-desc">The problem-solver who cracks every cipher.</p>
+          <div class="team-card-socials">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What We Do -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <span class="section-label reveal">Capabilities</span>
+    <h2 class="section-heading reveal">What We Do</h2>
+    <div class="services-grid">
+      <div class="service-item reveal">
+        <span class="service-num">01</span>
+        <h3 class="service-title">Investigate</h3>
+        <p class="service-desc">Analyze problems, uncover patterns, and find what others overlook.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1">
+        <span class="service-num">02</span>
+        <h3 class="service-title">Build</h3>
+        <p class="service-desc">Turn ideas into practical technology and real-world solutions.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-2">
+        <span class="service-num">03</span>
+        <h3 class="service-title">Secure</h3>
+        <p class="service-desc">Think defensively, identify weaknesses, and build with security in mind.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-3">
+        <span class="service-num">04</span>
+        <h3 class="service-title">Solve</h3>
+        <p class="service-desc">Approach difficult challenges with creativity, logic, and persistence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Work -->
+<section class="work" id="work">
+  <div class="work-inner">
+    <span class="section-label reveal">Portfolio</span>
+    <h2 class="section-heading reveal">Selected Work</h2>
+    <div class="work-grid">
+      <div class="work-card reveal">
+        <div class="work-card-bg"></div>
+        <div class="work-card-content">
+          <span class="work-card-num">01</span>
+          <div class="work-card-tag">Security</div>
+          <h3 class="work-card-title">Threat Detection</h3>
+          <p class="work-card-desc">Cybersecurity and threat detection system built for real-time analysis and vulnerability assessment.</p>
+          <div class="work-card-line"></div>
+        </div>
+      </div>
+      <div class="work-card reveal reveal-delay-1">
+        <div class="work-card-bg"></div>
+        <div class="work-card-content">
+          <span class="work-card-num">02</span>
+          <div class="work-card-tag">Intelligence</div>
+          <h3 class="work-card-title">AI Monitoring</h3>
+          <p class="work-card-desc">AI-powered monitoring and analysis platform for intelligent data processing and pattern recognition.</p>
+          <div class="work-card-line"></div>
+        </div>
+      </div>
+      <div class="work-card reveal reveal-delay-2">
+        <div class="work-card-bg"></div>
+        <div class="work-card-content">
+          <span class="work-card-num">03</span>
+          <div class="work-card-tag">Innovation</div>
+          <h3 class="work-card-title">Tech Solutions</h3>
+          <p class="work-card-desc">Technology solutions built by Sherlocks Home to address complex challenges with elegant engineering.</p>
+          <div class="work-card-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="philosophy">
+  <div class="philosophy-inner">
+    <blockquote class="philosophy-quote reveal">The truth is hidden in the details.</blockquote>
+    <div class="philosophy-attr reveal">&mdash; Sherlocks Home</div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <span class="section-label reveal">Contact</span>
+    <h2 class="contact-heading reveal">Let's Solve Something.</h2>
+    <p class="contact-text reveal">Have a problem worth investigating? Let's build something remarkable together.</p>
+    <a href="mailto:hello@sherlockshome.com" class="btn btn-gold contact-btn reveal">Get in Touch</a>
+    <div class="contact-socials reveal">
+      <a href="#">GitHub</a>
+      <a href="#">Discord</a>
+      <a href="#">Twitter</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">Sherlocks Home</div>
+    <div class="footer-tagline">Observe. Investigate. Build. Solve.</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#team">Team</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">&copy; 2025 Sherlocks Home. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+const navbar=document.getElementById('navbar');
+let lastScroll=0;
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>50);
+},{passive:true});
+
+// Mobile menu
+const mobileMenu=document.getElementById('mobileMenu');
+document.getElementById('navToggle').addEventListener('click',()=>mobileMenu.classList.add('active'));
+document.getElementById('mobileClose').addEventListener('click',()=>mobileMenu.classList.remove('active'));
+function closeMobile(){mobileMenu.classList.remove('active')}
+
+// Scroll reveal
+const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!prefersReduced){
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+}
+
+// Smooth scroll for anchors
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
